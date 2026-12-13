@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a38">
+<title>Squad 2 | Tech Connect</title>
+<style>
+:root{--navy:#101a38;--navy2:#172650;--blue:#287fe8;--cyan:#51d9ed;--violet:#8764f5;--ink:#17213c;--muted:#69738a;--paper:#f6f8fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:linear-gradient(130deg,#101a38 0%,#1b3470 55%,#493c9b 100%);color:#fff;overflow:hidden;position:relative}
+header:before,header:after{content:"";position:absolute;border:1px solid #75dfff44;border-radius:50%;width:340px;height:340px;right:-110px;top:-170px}
+header:after{width:220px;height:220px;right:45px;top:190px}
+nav{max-width:1100px;margin:auto;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;position:relative;z-index:1}
+.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}
+nav a{color:#e5edff;text-decoration:none;font-size:14px;font-weight:700;margin-left:18px}
+.hero{max-width:1100px;margin:auto;padding:58px 22px 70px;position:relative;z-index:1}
+.kicker{display:inline-block;border:1px solid #ffffff40;background:#ffffff12;padding:10px 15px;border-radius:30px;color:#b9f4ff;font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(43px,9vw,78px);line-height:.98;margin:28px 0 18px;font-weight:950;letter-spacing:-3px}
+h1 span{color:#64e3f1;display:block}
+.hero p{max-width:650px;color:#e1e8fa;font-size:18px;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:30px;padding:15px 22px;font-weight:850;cursor:pointer}
+.primary{background:linear-gradient(90deg,#5de0ed,#9abaff);color:#101a38}.secondary{color:white;border:1px solid #ffffff70;background:#ffffff12}
+.hero-note{margin-top:48px;max-width:440px;background:linear-gradient(130deg,#ffdc8a,#ff9fbb);color:#17213c;border-radius:22px;padding:24px;transform:rotate(-2deg);box-shadow:0 18px 40px #050d2555}
+.hero-note small{font-weight:900;letter-spacing:2px}.hero-note strong{display:block;font-size:32px;margin:12px 0 4px}
+main{max-width:1100px;margin:auto;padding:36px 22px 70px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-4px}
+.stat{background:#fff;border:1px solid #e5e9f1;border-radius:18px;padding:18px;box-shadow:0 7px 24px #17213c08;font-weight:800}
+.stat b{font-size:25px;color:var(--blue);margin-right:8px}
+.section-head{margin:48px 0 20px}.section-head h2{font-size:30px;margin:0 0 8px}.section-head p{color:var(--muted);margin:0;line-height:1.6}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 14px}
+.filter{border:1px solid #e0e5ef;background:#fff;color:#59637a;padding:11px 17px;border-radius:25px;font-weight:800;cursor:pointer}
+.filter.active{background:#17172f;color:#fff;border-color:#17172f}
+.search{width:100%;padding:17px 20px;border:1px solid #e1e6ef;border-radius:30px;font-size:16px;outline:none;background:#fff;margin:8px 0 24px}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #287fe822}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e8ebf2;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #17213c0b}
+.card-top{height:155px;padding:20px 24px;position:relative;overflow:hidden;background:linear-gradient(120deg,#dceaff,#c9c5ff)}
+.card:nth-child(4n+2) .card-top{background:linear-gradient(120deg,#ffefd9,#ffd2b5)}
+.card:nth-child(4n+3) .card-top{background:linear-gradient(120deg,#d9f7f7,#b8e7f0)}
+.card:nth-child(4n) .card-top{background:linear-gradient(120deg,#eee3ff,#d9ceff)}
+.card-top:after{content:"";position:absolute;width:180px;height:180px;border:2px solid #ffffff9c;border-radius:50%;right:-25px;top:-70px;box-shadow:0 0 0 18px #ffffff30,0 0 0 38px #ffffff20}
+.number{font-size:72px;line-height:1;font-weight:950;color:#397ce4;letter-spacing:-4px;position:relative;z-index:1}
+.card:nth-child(4n+2) .number{color:#d77c31}.card:nth-child(4n+3) .number{color:#168e9d}.card:nth-child(4n) .number{color:#8055d8}
+.status{position:absolute;right:17px;top:18px;z-index:2;background:#fff;color:#26304a;border-radius:25px;padding:9px 13px;font-size:10px;font-weight:900;letter-spacing:1px}
+.card-body{padding:22px 24px 24px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:900;color:#8060dc}
+.card h3{font-size:22px;margin:9px 0}.card p{color:#778095;margin:0 0 22px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.view{color:#1b6fd1;text-decoration:none;font-weight:900}.view.disabled{color:#a3a9b5;pointer-events:none}
+footer{background:#101a38;color:#cbd5ee;text-align:center;padding:30px 20px;font-size:13px;line-height:1.7}
+footer strong{color:#fff}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:18px}
+@media(max-width:650px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 13px 0 0}.hero{padding-top:42px}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.card-top{height:145px}.section-head h2{font-size:26px}}
+</style>
+</head>
+<body>
+<header id="home">
+<nav><div class="brand">SQUAD <span>02</span> / TECH CONNECT</div><div><a href="#home">Home</a><a href="#exhibition">Exhibition</a><a href="#about">About</a></div></nav>
+<div class="hero">
+<div class="kicker">● BIT-CT · DIGITAL EXHIBITION</div>
+<h1>SQUAD 2 <span>TECH CONNECT.</span></h1>
+<p>Twelve members. Twelve perspectives. One digital space. Explore our individual infographic presentations about computers, communication, and the ideas that connect us.</p>
+<div class="actions"><a class="btn primary" href="#exhibition">Explore the Exhibition ↗</a><a class="btn secondary" href="#about">About this project</a></div>
+<div class="hero-note"><small>SQUAD 02 · CREATIVE SHOWCASE</small><strong>12 MINDS.</strong><strong>IDEAS. INFOGRAPHICS.</strong><div>CREATE · CONNECT · SHARE</div></div>
+</div>
+</header>
+<main>
+<div class="stats">
+<div class="stat"><b id="uploadedCount">0</b> works uploaded</div>
+<div class="stat"><b id="comingCount">12</b> presentations coming</div>
+<div class="stat"><b>12</b> members in Squad 2</div>
+</div>
+<section id="exhibition">
+<div class="section-head"><h2>Explore the exhibition</h2><p>Find a member and open their individual infographic presentation.</p></div>
+<div class="filters"><button class="filter active" data-filter="all">All 12</button><button class="filter" data-filter="uploaded">Uploaded works</button><button class="filter" data-filter="soon">Coming soon</button></div>
+<input class="search" id="search" type="search" placeholder="⌕  Search a reporter...">
+<div class="grid" id="reporterGrid"></div><div class="empty" id="empty">No reporters found. Try another name.</div>
+</section>
+<section id="about">
+<div class="section-head"><h2>About this project</h2><p>Squad 2's digital exhibition brings together individual infographic outputs in one shared online space. Each member contributes their own work, while the website presents the collection as a group showcase.</p></div>
+</section>
+</main>
+<footer><strong>SQUAD 2 · TECH CONNECT</strong><br>Computers · Communication · Creativity<br>Digital exhibition · BIT-CT</footer>
+<script>
+/*
+  ADMIN NOTE:
+  Only the GitHub repository owner should update this website.
+  To add an infographic, upload its file to this repository, then put its
+  filename or full presentation URL in that member's link field below.
+  Example: link: "infographics/member-01.pdf"
+  Replace "Member 01" ... "Member 12" with each member's FAMILY NAME.
+  Visitors can view the published website but cannot edit this file.
+*/
+const REPORTERS = [
+ {name:"Member 01", link:""}, {name:"Member 02", link:""},
+ {name:"Member 03", link:""}, {name:"Member 04", link:""},
+ {name:"Member 05", link:""}, {name:"Member 06", link:""},
+ {name:"Member 07", link:""}, {name:"Member 08", link:""},
+ {name:"Member 09", link:""}, {name:"Member 10", link:""},
+ {name:"Member 11", link:""}, {name:"Member 12", link:""}
+];
+let activeFilter="all";
+const grid=document.getElementById("reporterGrid");
+function render(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const uploaded=REPORTERS.filter(x=>x.link.trim()).length;
+ document.getElementById("uploadedCount").textContent=uploaded;
+ document.getElementById("comingCount").textContent=REPORTERS.length-uploaded;
+ const shown=REPORTERS.map((x,i)=>({...x,index:i})).filter(x=>
+  (activeFilter==="all"||(activeFilter==="uploaded"&&x.link.trim())||(activeFilter==="soon"&&!x.link.trim())) &&
+  x.name.toLowerCase().includes(term));
+ grid.innerHTML=shown.map(x=>`<article class="card">
+  <div class="card-top"><span class="number">${String(x.index+1).padStart(2,"0")}</span><span class="status">${x.link.trim()?"WORK UPLOADED":"COMING SOON"}</span></div>
+  <div class="card-body"><div class="eyebrow">REPORTER ${String(x.index+1).padStart(2,"0")}</div>
+  <h3>${escapeHTML(x.name)}</h3><p>The 3 Essential Questions</p>
+  <div class="card-actions"><a class="view ${x.link.trim()?"":"disabled"}" ${x.link.trim()?`href="${escapeAttr(x.link)}" target="_blank" rel="noopener"`:"aria-disabled=true"}>${x.link.trim()?"View presentation ↗":"Presentation coming soon"}</a></div></div>
+ </article>`).join("");
+ document.getElementById("empty").style.display=shown.length?"none":"block";
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeAttr(s){return escapeHTML(s);}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(z=>z.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render();}));
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
